@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Dataset binaries & large checkpoints (keep out of git commits)
+cifar-100-python/
+data/
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# Secrets & OS files
+.env
+.DS_Store
+Thumbs.db
+file.txt~
+
+# CIFAR-10 raw data (bonus comparison)
+cifar-10-batches-py/
+cifar-10-python.tar.gz
+cifar-100-python.tar.gz
