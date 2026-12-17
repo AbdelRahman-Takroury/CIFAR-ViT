@@ -19,8 +19,13 @@ A disciplined, beginner-friendly starter kit for building, understanding, traini
 5. `docs/prompts.md`: Copy-paste prompts for building tasks, getting tutored for a viva/discussion, debugging errors, and exporting to Google Colab / Kaggle.
 6. `.agents/skills/`: Six reusable AI skills (`spec-review`, `one-task`, `explain`, `debug`, `colab-notebook`, `ship-check`).
 7. `CHECKS.md` & `check.py` (`+ check.sh`): Automated & plain-English checks that prevent test-set leakage, banned shortcuts, missing files, and broken model shapes.
-8. `cifar-100-python/`: Local official CIFAR-100 dataset (`50,000` training images, `10,000` test images, `100` fine classes, `20` superclasses).
-9. `src/`: Where our clean, well-commented Python modules live as we build each task.
+8. `cifar-100-python/`: Official CIFAR-100 dataset. If it is missing, `src/dataset.py` downloads it automatically on the first run (about 169 MB, internet required).
+9. `src/`: The code.
+    - `dataset.py`: loading, leak-free `45,000 / 5,000` train/validation split (test set only on request), DataLoaders for CIFAR-100 and CIFAR-10.
+    - `vit/`: the Vision Transformer, split into small files: `patch_embedding.py`, `attention.py`, `layers.py` (MLP, DropPath, SeqPool), `transformer_block.py`, `model.py`. Run `python -m src.vit` for its self-test.
+    - `cnn_baseline.py`: compact CIFAR ResNet for comparison.
+10. `verify_milestone2.py`: Milestone 2 checks (shapes, attention maps, gradients, memorizing 16 images). `Milestone_2_Verification.pdf` holds screenshots of a run.
+11. `requirements.txt`: Python packages (`pip install -r requirements.txt`).
 
 ---
 

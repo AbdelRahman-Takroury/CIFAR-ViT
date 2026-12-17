@@ -8,7 +8,7 @@ Read this file first, every time.
 4. **Student must understand every line (Beginner-First Rule):**
    - Keep code short, clean, and commented in plain English.
    - Annotate tensor shapes in comments whenever an image or tensor changes shape, for example: `# (B, 3, 32, 32) -> (B, 64, 256)`.
-   - Never use black-box shortcuts for the Vision Transformer (do **not** use `timm`, `torchvision.models.vit_*`, or `nn.TransformerEncoder` inside `src/vit.py`). Write Patch Embedding, Multi-Head Self-Attention, and Encoder blocks clearly in PyTorch so the student can explain every line in class.
+   - Never use black-box shortcuts for the Vision Transformer (do **not** use `timm`, `torchvision.models.vit_*`, or `nn.TransformerEncoder` inside `src/vit/`). Write Patch Embedding, Multi-Head Self-Attention, and Encoder blocks clearly in PyTorch so the student can explain every line in class.
 5. **100% from scratch & zero test leakage:**
    - Never load external pretrained weights (`pretrained=True` or `weights=...` is forbidden).
    - Never use the 10,000 test images (`cifar-100-python/test`) to tune hyperparameters or pick checkpoints. Carve a validation split out of `train` (`45,000` train / `5,000` validation) and keep `test` untouched until final evaluation.

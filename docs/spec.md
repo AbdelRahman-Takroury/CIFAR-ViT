@@ -21,13 +21,13 @@ Build, train 100% from scratch, and genuinely understand a Vision Transformer (V
 
 Everything is built in clean, readable PyTorch inside `src/` so both teammates can trace every tensor shape:
 
-1. **Core Basic Vision Transformer (`src/vit.py`) — Built First:**
+1. **Core Basic Vision Transformer (`src/vit/`) — Built First:**
    - **Patch Maker & Embedding:** Cuts each `32x32x3` image into `64` non-overlapping `4x4` patches (`8x8` grid) and maps each patch to an embedding vector of size `embed_dim` (default `256`).
    - **Position Tags & Summary Token (`[CLS]`):** Adds learnable position information so the model knows where each patch sits, plus a `[CLS]` token (or optional pooling across all 64 patches).
    - **Multi-Head Self-Attention (written from scratch):** Explicit Query (`Q`), Key (`K`), and Value (`V`) linear layers, scaled dot-product attention scores, multi-head split/merge, and optional return of attention maps for visualization.
    - **Transformer Encoder Blocks:** Stack of `depth` blocks (default `6` blocks, `8` heads, `LayerNorm -> Self-Attention + Residual -> LayerNorm -> MLP (GELU) + Residual`, plus optional `DropPath`).
    - **Classification Head:** Predicts logits across the `100` fine classes (with an optional second head for the `20` superclasses).
-2. **Three Simple `True/False` Switches for Small-Data CIFAR-100 Upgrades (inside `src/vit.py`):**
+2. **Three Simple `True/False` Switches for Small-Data CIFAR-100 Upgrades (inside `src/vit/`):**
    - `stem_type = "linear" | "conv"`: Replaces hard scissor-cuts with a tiny 2-layer overlapping `3x3` convolution stem (still outputs `64` patch tokens) so a 1-pixel shift does not break object edges.
    - `use_lsa = False | True`: **Sharper Self-Attention (Locality Self-Attention)** — learns attention sharpness and masks self-to-self attention diagonals so patches look at neighbors instead of staring at themselves.
    - `pool_type = "cls" | "seqpool"`: **Sequence Pooling** — takes a learned weighted average of all `64` patch outputs instead of relying on a single `[CLS]` token.
@@ -39,14 +39,14 @@ Everything is built in clean, readable PyTorch inside `src/` so both teammates c
 ## 4. Done Looks Like (Across the 4 Course Milestones)
 
 - **Milestone 1 (Complete):** Project setup, topic selection (ViT), and local `cifar-100-python` dataset ready.
-- **Milestone 2 (Architecture Implementation):** `src/dataset.py`, `src/vit.py`, `src/cnn_baseline.py`, and `verify_milestone2.py` exist, pass `python check.py`, verify exact tensor shapes, count parameters, return attention weights, and successfully overfit a tiny 16-image sanity batch.
+- **Milestone 2 (Architecture Implementation):** `src/dataset.py`, `src/vit/`, `src/cnn_baseline.py`, and `verify_milestone2.py` exist, pass `python check.py`, verify exact tensor shapes, count parameters, return attention weights, and successfully overfit a tiny 16-image sanity batch.
 - **Milestone 3 (Training & Optimization):** Clean training loop + single Colab/Kaggle GPU notebook runs our controlled ablation experiments (Basic ViT vs. Upgraded Small-Data ViT vs. Hyperparameter variations) and logs train/val loss, Top-1 accuracy, and Top-5 accuracy curves.
 - **Milestone 4 (Evaluation & Analysis):** Held-out 10,000-image test evaluation comparing Basic ViT (~50–55%), Upgraded ViT (~70–76%+ Top-1 / ~90%+ Top-5), and CNN baseline (~74–78%), with visual attention heatmaps, confusion insights across the 20 superclasses, and a clear explanation of every result.
 
 ## 5. Not in Version One
 
 - Pretrained ImageNet or HuggingFace/timm weights (`pretrained=True` is strictly banned)
-- Black-box `nn.TransformerEncoder` or `torchvision.models.vit_*` inside `src/vit.py`
+- Black-box `nn.TransformerEncoder` or `torchvision.models.vit_*` inside `src/vit/`
 - Tuning hyperparameters on the `10,000` test set
 - Huge `ViT-Base` (`86M` parameters) or `2x2` (`256`-token) multi-hour runs that exceed free Colab/Kaggle GPU limits
 - Web apps, dashboards, databases, or user logins

@@ -26,3 +26,4 @@ file.txt~
 # CIFAR-10 raw data (bonus comparison)
 cifar-10-batches-py/
 cifar-10-python.tar.gz
+cifar-100-python.tar.gz

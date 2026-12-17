@@ -27,7 +27,7 @@ Use the one-task skill to do Task 2.1 only from docs/plan.md. Remember rule 4 an
 Explain a specific file or class in plain words:
 
 ```
-Use the explain skill on src/vit.py. Walk me through every class step by step in plain English, trace the exact tensor shapes from a (B, 3, 32, 32) image to 100 class scores, and quiz me with two viva questions Dr. Eman Omar might ask.
+Use the explain skill on src/vit/. Walk me through every class step by step in plain English, trace the exact tensor shapes from a (B, 3, 32, 32) image to 100 class scores, and quiz me with two viva questions Dr. Eman Omar might ask.
 ```
 
 Explain a concept you feel unsure about:

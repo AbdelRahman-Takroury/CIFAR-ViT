@@ -31,6 +31,15 @@ def report(status: str, label: str, detail: str = "") -> None:
     print(f"[{status:4s}] {label}{suffix}")
 
 
+def _vit_source_files() -> list:
+    """ViT source: the src/vit/ package (split files), or a single src/vit.py if that is what exists."""
+    pkg = ROOT / "src" / "vit"
+    if pkg.is_dir():
+        return sorted(pkg.glob("*.py"))
+    single = ROOT / "src" / "vit.py"
+    return [single] if single.is_file() else []
+
+
 def check_starter_files() -> None:
     print("\n=== 1. Starter Kit Files ===")
     required = [
@@ -150,9 +159,9 @@ def check_integrity_and_security() -> None:
     gi_ok = all(entry in gitignore for entry in (".env", "cifar-100-python/", "*.pt"))
     report("PASS" if gi_ok else "FAIL", ".gitignore excludes .env, dataset binaries, and checkpoints")
 
-    vit_path = ROOT / "src/vit.py"
-    if vit_path.is_file():
-        vit_txt = vit_path.read_text(encoding="utf-8")
+    vit_files = _vit_source_files()
+    if vit_files:
+        vit_txt = "\n".join(p.read_text(encoding="utf-8") for p in vit_files)
         banned = [
             b
             for b in ("nn.TransformerEncoder", "TransformerEncoderLayer", "timm.", "models.vit_")
@@ -160,12 +169,11 @@ def check_integrity_and_security() -> None:
         ]
         report(
             "PASS" if not banned else "FAIL",
-            "src/vit.py builds ViT from scratch (no black-box TransformerEncoder or timm)",
+            f"ViT code ({len(vit_files)} file(s) in src/vit) is from scratch (no black-box TransformerEncoder or timm)",
             ", ".join(banned),
         )
     else:
-        report("INFO", "src/vit.py not created yet (scheduled in Milestone 2 Tasks 2.2-2.5)")
-
+        report("INFO", "ViT code not created yet (src/vit/ package)")
 
 def check_syntax_and_models() -> None:
     print("\n=== 5. Python Syntax & Milestone 2 Model Checks ===")
@@ -187,15 +195,15 @@ def check_syntax_and_models() -> None:
         ", ".join(syntax_errors),
     )
 
-    vit_path = ROOT / "src/vit.py"
-    if not vit_path.is_file():
+    vit_files = _vit_source_files()
+    if not vit_files:
         return
 
-    vit_txt = vit_path.read_text(encoding="utf-8")
+    vit_txt = "\n".join(p.read_text(encoding="utf-8") for p in vit_files)
     has_shape_comments = bool(re.search(r"#.*\([Bb],\s*\d+", vit_txt))
     report(
         "PASS" if has_shape_comments else "FAIL",
-        "src/vit.py includes beginner-friendly tensor shape comments",
+        "ViT code includes beginner-friendly tensor shape comments",
     )
 
     try:

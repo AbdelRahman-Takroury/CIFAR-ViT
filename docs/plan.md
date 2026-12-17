@@ -14,11 +14,11 @@ Work through **one task at a time**. Start a fresh chat for each task if the con
 ## Milestone 2 — Architecture Implementation (Current Milestone)
 
 - [x] Task 2.1: Build `src/dataset.py` to load `cifar-100-python` (100 fine classes + 20 superclasses), create a leak-free `45,000` train / `5,000` validation split, and save a labeled sample image grid to `outputs/sample_grid.png`.
-- [x] Task 2.2: Build `PatchEmbedding` in `src/vit.py` to slice `32x32x3` images into `64` patches of `4x4`, project each patch to `embed_dim`, and add `[CLS]` + positional embeddings.
-- [x] Task 2.3: Build `MultiHeadSelfAttention` from scratch in `src/vit.py` using explicit Query, Key, and Value projections, scaled dot-product attention, and an option to return attention maps.
-- [x] Task 2.4: Build `TransformerBlock` and the complete Basic `VisionTransformer` in `src/vit.py` (stacking encoder blocks + `MLP` + 100-class head) and verify shapes and parameter counts.
-- [x] Task 2.5: Add the three simple small-data CIFAR-100 switches (`stem_type="conv"`, `use_lsa=True`, `pool_type="seqpool"`, plus `DropPath`) into `src/vit.py` so the same class runs both Basic ViT and Improved ViT.
-- [ ] Task 2.6: Build the compact `CIFARResNet` baseline in `src/cnn_baseline.py` and `verify_milestone2.py` to verify shapes, gradients, attention outputs, and 16-image sanity learning for all models.
+- [x] Task 2.2: Build `PatchEmbedding` in `src/vit/` to slice `32x32x3` images into `64` patches of `4x4`, project each patch to `embed_dim`, and add `[CLS]` + positional embeddings.
+- [x] Task 2.3: Build `MultiHeadSelfAttention` from scratch in `src/vit/` using explicit Query, Key, and Value projections, scaled dot-product attention, and an option to return attention maps.
+- [x] Task 2.4: Build `TransformerBlock` and the complete Basic `VisionTransformer` in `src/vit/` (stacking encoder blocks + `MLP` + 100-class head) and verify shapes and parameter counts.
+- [x] Task 2.5: Add the three simple small-data CIFAR-100 switches (`stem_type="conv"`, `use_lsa=True`, `pool_type="seqpool"`, plus `DropPath`) into `src/vit/` so the same class runs both Basic ViT and Improved ViT.
+- [x] Task 2.6: Build the compact `CIFARResNet` baseline in `src/cnn_baseline.py` and `verify_milestone2.py` to verify shapes, gradients, attention outputs, and 16-image sanity learning for all models. *(Built by a teammate on branch `phase2updated`; the ViT code was also split into the `src/vit/` package.)*
 
 ---
 
