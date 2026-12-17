@@ -1,51 +1,86 @@
-# Vision Transformer on CIFAR-100 — AI Starter Kit
+# Vision Transformer on CIFAR-100
 
-A disciplined, beginner-friendly starter kit for building, understanding, training, and analyzing a **Vision Transformer (ViT) from scratch on CIFAR-100** using **any AI coding tool**.
+A Vision Transformer (ViT) implemented from scratch in PyTorch for image classification on CIFAR-100.
 
-**Rule:** spec first, one task at a time, understand every piece, check before you submit.
-
-- **Course:** Computer Vision (`2010042424`) — The Hashemite University
+- **Course:** Computer Vision (`2010042424`), The Hashemite University
 - **Instructor:** Dr. Eman Omar
 - **Team:** Motaz Salih Ayoub (`2338188`) & Abdel Rahman Takrouri (`2332712`)
 
----
+## Milestone 2
 
-## What is in this folder
+- CIFAR-100 data pipeline: automatic download, normalization, deterministic stratified train/validation split
+- Vision Transformer model
+- Verification of the data pipeline and the model
 
-1. `AGENTS.md` (`+ CLAUDE.md`, `GEMINI.md`): Rules every AI coding tool reads automatically before touching any file. Forces plain-English explanations, tensor shape comments, one-task-at-a-time building, and zero black-box shortcuts.
-2. `docs/spec.md`: Exact specification of what we are building, the rules of the dataset, the architecture, and what is out of scope.
-3. `docs/plan.md`: Bite-sized task checklist organized across Milestones 2, 3, and 4. One small task per chat turn.
-4. `docs/guide.md`: **Plain-English Beginner's Guide** — explains how a Vision Transformer works, why small `32x32` photos are tricky, what our upgrades do without scary math jargon, and how to interpret accuracy on 100 classes.
-5. `docs/prompts.md`: Copy-paste prompts for building tasks, getting tutored for a viva/discussion, debugging errors, and exporting to Google Colab / Kaggle.
-6. `.agents/skills/`: Six reusable AI skills (`spec-review`, `one-task`, `explain`, `debug`, `colab-notebook`, `ship-check`).
-7. `CHECKS.md` & `check.py` (`+ check.sh`): Automated & plain-English checks that prevent test-set leakage, banned shortcuts, missing files, and broken model shapes.
-8. `cifar-100-python/`: Local official CIFAR-100 dataset (`50,000` training images, `10,000` test images, `100` fine classes, `20` superclasses).
-9. `src/`: Where our clean, well-commented Python modules live as we build each task.
+## Project structure
 
----
-
-## Works with any AI coding tool
-
-Because your project memory lives in `AGENTS.md`, `docs/spec.md`, and `docs/plan.md` (not locked inside one chat window), you can switch tools anytime if a free quota runs out:
-
-| Tool | How to open and work |
-| :--- | :--- |
-| **Google Antigravity** | Open this `project` folder and paste a prompt from `docs/prompts.md` |
-| **Cursor** | Open this `project` folder, open Agent chat, paste from `docs/prompts.md` |
-| **VS Code + GitHub Copilot** | Open folder in VS Code, use Copilot Agent mode |
-| **Claude Code / Codex** | `cd` into this `project` folder and run `claude` or `codex` |
-
-**Tip:** Start a fresh chat for each task in `docs/plan.md` so the AI stays sharp and never forgets `AGENTS.md`.
-
----
-
-## Quick check command
-
-On Windows, Mac, Linux, or Colab, run:
-
-```bash
-python check.py
+```text
+.
+├── src/
+│   ├── __init__.py
+│   ├── dataset.py          # Data download, loading, splits, DataLoaders
+│   ├── vit.py              # Vision Transformer model
+│   └── cnn_baseline.py     # CNN baseline
+├── verify_milestone2.py    # Model checks
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-Or ask your AI tool:
-> `"Run the checks in CHECKS.md and python check.py, and report each one as PASS or FAIL."`
+## Setup
+
+Tested with Python 3.12. Run all commands from the project root.
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Dataset
+
+No manual setup is needed. If the `cifar-100-python/` folder is missing, it is downloaded automatically (about 169 MB) on the first run, which requires an internet connection.
+
+To download it manually instead, get [cifar-100-python.tar.gz](https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz) and extract it in the project root.
+
+| Split | Images | Per class |
+| :--- | ---: | ---: |
+| Train | 45,000 | 450 |
+| Validation | 5,000 | 50 |
+| Test (held out) | 10,000 | 100 |
+
+## How to run
+
+### 1. Verify the data pipeline
+
+```bash
+python -m src.dataset
+```
+
+Expected: `=== CIFAR-100 Pipeline Verified ===`. A grid of sample images is saved to `outputs/sample_grid.png`.
+
+### 2. Verify the model
+
+```bash
+python verify_milestone2.py
+```
+
+This checks that:
+
+1. The output shape is `(16, 100)`
+2. All parameters have finite gradients
+3. The model can memorize a batch of 16 images (overfitting sanity check)
+
+Expected: `GREEN: all Milestone 2 checks passed`
+
+> The 100% accuracy printed by this script is measured on the same 16 images used for training. It is not the model's accuracy on CIFAR-100.

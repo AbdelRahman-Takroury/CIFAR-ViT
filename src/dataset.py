@@ -1,4 +1,3 @@
-
 """
 CIFAR Dataset Loader
 
@@ -81,10 +80,43 @@ def _unpickle(file_path: Path) -> dict:
 # 4. CIFAR-100 loading
 # --------------------------------------------------
 
+def _ensure_cifar100(data_dir: Path) -> None:
+    """Download CIFAR-100 with torchvision if its files are missing."""
+
+    data_dir = Path(data_dir)
+
+    if all((data_dir / name).is_file() for name in ("meta", "train", "test")):
+        return
+
+    # torchvision always extracts into <root>/cifar-100-python
+    if data_dir.name != "cifar-100-python":
+        raise FileNotFoundError(
+            f"CIFAR-100 files not found in {data_dir}. "
+            "For auto-download the folder must be named 'cifar-100-python'."
+        )
+
+    try:
+        import torchvision
+    except ImportError as error:
+        raise RuntimeError(
+            "CIFAR-100 not found. Run: pip install -r requirements.txt"
+        ) from error
+
+    print(f"CIFAR-100 not found, downloading to {data_dir} ...")
+
+    torchvision.datasets.CIFAR100(
+        root=str(data_dir.parent),
+        train=True,
+        download=True,
+    )
+
+
 def load_metadata(
     data_dir: Path = DEFAULT_DATA_DIR,
 ) -> Tuple[List[str], List[str]]:
     """Load CIFAR-100 fine and coarse class names."""
+
+    _ensure_cifar100(data_dir)
 
     meta = _unpickle(Path(data_dir) / "meta")
 
@@ -105,6 +137,8 @@ def load_raw_split(
 
     if split not in ("train", "test"):
         raise ValueError("split must be 'train' or 'test'.")
+
+    _ensure_cifar100(data_dir)
 
     raw = _unpickle(Path(data_dir) / split)
 
