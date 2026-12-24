@@ -17,11 +17,13 @@ outputs/
 *.pth
 *.ckpt
 
-# Secrets & OS files
+# Secrets & OS / editor / submission archives
 .env
 .DS_Store
 Thumbs.db
 file.txt~
+.vscode/
+*.zip
 
 # CIFAR-10 raw data (bonus comparison)
 cifar-10-batches-py/

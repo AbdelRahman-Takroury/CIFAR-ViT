@@ -26,6 +26,7 @@ A disciplined, beginner-friendly starter kit for building, understanding, traini
     - `cnn_baseline.py`: compact CIFAR ResNet for comparison.
 10. `verify_milestone2.py`: Milestone 2 checks (shapes, attention maps, gradients, memorizing 16 images). `Milestone_2_Verification.pdf` holds screenshots of a run.
 11. `requirements.txt`: Python packages (`pip install -r requirements.txt`).
+12. `docs/architecture/`: Model architecture diagrams for the Milestone 2 deliverable (`vit_architecture.png/.pdf`, `cnn_baseline_architecture.png/.pdf`) and the script that draws them (`python docs/architecture/make_architecture_diagram.py`).
 
 ---
 
