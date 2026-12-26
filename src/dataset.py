@@ -492,6 +492,7 @@ class CIFARDataset(Dataset):
         fine_labels: np.ndarray,
         coarse_labels: np.ndarray,
         transform: Optional[object] = None,
+        post_norm_transform: Optional[object] = None,
         normalize: bool = True,
         mean: Tuple[float, float, float] = CIFAR100_MEAN,
         std: Tuple[float, float, float] = CIFAR100_STD,
@@ -512,6 +513,7 @@ class CIFARDataset(Dataset):
         self.coarse_labels = coarse_labels
 
         self.transform = transform
+        self.post_norm_transform = post_norm_transform
         self.normalize = normalize
 
         self._mean = torch.tensor(
@@ -563,6 +565,10 @@ class CIFARDataset(Dataset):
         if self.normalize:
             x = (x - self._mean) / self._std
 
+        # Post-normalization tensor transforms (e.g. RandomErasing filling with 0.0 = mean)
+        if self.post_norm_transform is not None:
+            x = self.post_norm_transform(x)  # (3, 32, 32) -> (3, 32, 32)
+
         return (
             x,
             int(self.fine_labels[idx]),
@@ -582,6 +588,7 @@ def get_dataloaders(
     seed: int = 42,
     include_test: bool = False,
     transform: Optional[object] = None,
+    augment: str = "none",
 ) -> Dict[str, "DataLoader"]:
     """Create PyTorch DataLoaders for CIFAR-10 or CIFAR-100."""
 
@@ -618,6 +625,12 @@ def get_dataloaders(
             include_test=include_test,
         )
 
+    post_norm_transform = None
+    if transform is None and augment != "none":
+        from src.augmentations import build_train_transform
+
+        transform, post_norm_transform = build_train_transform(augment)
+
     generator = torch.Generator().manual_seed(seed)
     loaders = {}
 
@@ -628,6 +641,7 @@ def get_dataloaders(
             fine_labels=fine,
             coarse_labels=coarse,
             transform=transform if name == "train" else None,
+            post_norm_transform=post_norm_transform if name == "train" else None,
             mean=mean,
             std=std,
         )

@@ -24,9 +24,9 @@ Work through **one task at a time**. Start a fresh chat for each task if the con
 
 ## Milestone 3 — Model Training & Optimization (Next)
 
-- [ ] Task 3.1: Add small-data training augmentations (`RandomCrop`, `HorizontalFlip`, `AutoAugment`, optional `Mixup/CutMix`) to `src/dataset.py` and visualize augmented samples.
-- [ ] Task 3.2: Build `src/train.py` with `AdamW`, warmup + cosine learning rate schedule, label smoothing, `fp16` mixed precision, Top-1/Top-5 metrics, and CSV/JSON history logging.
-- [ ] Task 3.3: Package a self-contained Google Colab / Kaggle GPU notebook (`notebooks/train_cifar100_vit.ipynb`) to run our planned experiments (Basic ViT vs. Improved ViT + depth/heads/patch ablations + CNN baseline).
+- [x] Task 3.1: Add small-data training augmentations (`RandomCrop`, `HorizontalFlip`, `AutoAugment`, optional `Mixup/CutMix`) to `src/dataset.py` and visualize augmented samples.
+- [x] Task 3.2: Build `src/train.py` with `AdamW`, warmup + cosine learning rate schedule, label smoothing, `fp16` mixed precision, Top-1/Top-5 metrics, and CSV/JSON history logging.
+- [x] Task 3.3: Package a self-contained Google Colab / Kaggle GPU notebook (`notebooks/train_cifar100_vit.ipynb`) to run our planned experiments (Basic ViT vs. Improved ViT + depth/heads/patch ablations + CNN baseline).
 
 ---
 
