@@ -32,8 +32,8 @@ Work through **one task at a time**. Start a fresh chat for each task if the con
 
 ## Milestone 4 — Evaluation & Analysis (Final)
 
-- [ ] Task 4.1: Build `src/evaluate.py` to evaluate saved checkpoints once on the `10,000` held-out test images (Top-1 accuracy, Top-5 accuracy, and 20-superclass accuracy).
-- [ ] Task 4.2: Build `src/visualize.py` to plot training/validation curves, overlay ViT self-attention heatmaps on real CIFAR-100 images, and compare the most-confused classes between Basic ViT, Improved ViT, and CNN.
+- [x] Task 4.1: Build `src/evaluate.py` to evaluate saved checkpoints once on the `10,000` held-out test images (Top-1 accuracy, Top-5 accuracy, and 20-superclass accuracy).
+- [x] Task 4.2: Build `src/visualize.py` to plot training/validation curves, overlay ViT self-attention heatmaps on real CIFAR-100 images, and compare the most-confused classes between Basic ViT, Improved ViT, and CNN.
 
 ---
 
